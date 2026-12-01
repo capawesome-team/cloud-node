@@ -1,33 +1,7 @@
 import { BaseResource } from './base';
 
-const PACKAGE_RELATIONS = 'licenseKeyPackages,licenseKeyPackages.package';
-
 /**
- * A package a license key grants access to.
- */
-export interface LicensedPackage {
-  id: string;
-  name: string;
-  displayName: string;
-}
-
-/**
- * The assignment of a package to a license key.
- */
-export interface LicenseKeyPackage {
-  id: string;
-  licenseKeyId: string;
-  packageId: string;
-  /**
-   * The assigned package. Only present if packages were included.
-   */
-  package?: LicensedPackage;
-  createdAt: string;
-}
-
-/**
- * A license key granting access to Capawesome Insiders packages, such as the
- * Sponsorware plugins and the Enterprise SDKs.
+ * A license key that gives access to the Premium SDKs its organization has selected.
  */
 export interface LicenseKey {
   id: string;
@@ -38,57 +12,27 @@ export interface LicenseKey {
    * The date the license key expires at, or `null` if it never expires.
    */
   expiresAt: string | null;
-  /**
-   * The date until which packages cannot be added or removed.
-   */
-  lockedUntil: string;
-  /**
-   * The assigned packages. Only present if packages were included.
-   */
-  licenseKeyPackages?: LicenseKeyPackage[];
   createdAt: string;
 }
 
 export interface ListLicenseKeysOptions {
   organizationId: string;
-  /**
-   * Whether to include the packages assigned to each license key.
-   *
-   * @default false
-   */
-  includePackages?: boolean;
 }
 
 export interface GetLicenseKeyOptions {
   organizationId: string;
   licenseKeyId: string;
-  /**
-   * Whether to include the packages assigned to the license key.
-   *
-   * @default false
-   */
-  includePackages?: boolean;
 }
 
 export interface CreateLicenseKeyOptions {
   organizationId: string;
   name: string;
-  /**
-   * The ids of the packages the license key grants access to.
-   */
-  packageIds?: string[];
 }
 
 export interface UpdateLicenseKeyOptions {
   organizationId: string;
   licenseKeyId: string;
   name?: string;
-  /**
-   * The ids of the packages the license key grants access to. Replaces the
-   * current assignments. Packages cannot be changed while the license key is
-   * locked.
-   */
-  packageIds?: string[];
 }
 
 export interface DeleteLicenseKeyOptions {
@@ -109,7 +53,6 @@ export class LicenseKeysResource extends BaseResource {
     return this.http.request<LicenseKey[]>({
       method: 'GET',
       path: `/v1/organizations/${options.organizationId}/license-keys`,
-      query: { relations: options.includePackages ? PACKAGE_RELATIONS : undefined },
     });
   }
 
@@ -120,7 +63,6 @@ export class LicenseKeysResource extends BaseResource {
     return this.http.request<LicenseKey>({
       method: 'GET',
       path: `/v1/organizations/${options.organizationId}/license-keys/${options.licenseKeyId}`,
-      query: { relations: options.includePackages ? PACKAGE_RELATIONS : undefined },
     });
   }
 
