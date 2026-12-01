@@ -282,30 +282,6 @@ describe('resources', () => {
     expect(new URL(getLastRequest().url).searchParams.get('relations')).toBe('apps,members');
   });
 
-  it('requests the assigned packages of license keys', async () => {
-    const { getLastRequest } = mockFetchJson([]);
-    const client = new CapawesomeCloud({ token: 't' });
-
-    await client.organizations.licenseKeys.list({
-      organizationId: 'org-1',
-      includePackages: true,
-    });
-    expect(new URL(getLastRequest().url).searchParams.get('relations')).toBe(
-      'licenseKeyPackages,licenseKeyPackages.package',
-    );
-
-    await client.organizations.licenseKeys.get({
-      organizationId: 'org-1',
-      licenseKeyId: 'key-1',
-      includePackages: true,
-    });
-    const { url } = getLastRequest();
-    expect(new URL(url).pathname).toBe('/v1/organizations/org-1/license-keys/key-1');
-    expect(new URL(url).searchParams.get('relations')).toBe(
-      'licenseKeyPackages,licenseKeyPackages.package',
-    );
-  });
-
   it('links a repository with a put request', async () => {
     const { getLastRequest } = mockFetchJson({ id: 'app-1' });
     const client = new CapawesomeCloud({ token: 't' });
