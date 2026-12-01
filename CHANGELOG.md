@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.2.0](https://github.com/capawesome-team/cloud-node/compare/v0.1.9...v0.2.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **license-keys:** `packageIds` is removed from `licenseKeys.create()` and `licenseKeys.update()`, and `includePackages` from `licenseKeys.list()` and `licenseKeys.get()`. The types `LicenseKeyPackage` and `LicensedPackage` and the fields `licenseKeyPackages` and `lockedUntil` of `LicenseKey` are removed. A license key gives access to the Premium SDKs that its organization has selected.
+
+### Features
+
+* **license-keys:** remove the package options ([#23](https://github.com/capawesome-team/cloud-node/issues/23)) ([3d10a4f](https://github.com/capawesome-team/cloud-node/commit/3d10a4f51f4095209db1b77fb7c3f769a6e88e6a))
+
 ## [0.1.9](https://github.com/capawesome-team/cloud-node/compare/v0.1.8...v0.1.9) (2026-11-23)
 
 
