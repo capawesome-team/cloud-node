@@ -31,6 +31,7 @@ export type AppBuildType =
   | 'ad-hoc'
   | 'debug'
   | 'development'
+  | 'enterprise'
   | 'release'
   | 'simulator';
 
