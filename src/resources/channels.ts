@@ -13,6 +13,10 @@ export interface AppChannel {
    */
   appDeploymentId: string | null;
   /**
+   * The date the channel is deleted at, or `null` if it never expires.
+   */
+  expiresAt: string | null;
+  /**
    * The date the channel was paused, or `null` if it is active.
    */
   pausedAt: string | null;
@@ -43,7 +47,7 @@ export interface CreateChannelOptions {
   appId: string;
   name: string;
   /**
-   * The date the channel expires at, as an ISO string or Unix timestamp.
+   * The date the channel expires at, as an ISO string or Unix timestamp in milliseconds.
    */
   expiresAt?: string | number;
   /**
@@ -56,7 +60,11 @@ export interface UpdateChannelOptions {
   appId: string;
   channelId: string;
   name?: string;
-  expiresAt?: string | number;
+  /**
+   * The date the channel expires at, as an ISO string or Unix timestamp in milliseconds.
+   * `null` removes the date.
+   */
+  expiresAt?: string | number | null;
   protected?: boolean;
 }
 
