@@ -158,6 +158,56 @@ describe('resources', () => {
     expect(JSON.parse(init.body as string)).toEqual({ key: 'API_KEY', value: 'secret' });
   });
 
+  it('builds nested webhook delivery paths', async () => {
+    const { getLastRequest } = mockFetchJson({ id: 'delivery-1', status: 'pending' });
+    const client = new CapawesomeCloud({ token: 't' });
+
+    await client.apps.webhooks.deliveries.resend({
+      appId: 'app-1',
+      webhookId: 'webhook-1',
+      deliveryId: 'delivery-1',
+    });
+
+    const { url, init } = getLastRequest();
+    expect(init.method).toBe('POST');
+    expect(url).toBe(
+      'https://api.cloud.capawesome.io/v1/apps/app-1/webhooks/webhook-1/deliveries/delivery-1/resend',
+    );
+  });
+
+  it('removes the signing secret of a webhook', async () => {
+    const { getLastRequest } = mockFetchJson(null);
+    const client = new CapawesomeCloud({ token: 't' });
+
+    await client.apps.webhooks.update({
+      appId: 'app-1',
+      webhookId: 'webhook-1',
+      signingSecret: null,
+    });
+
+    const { url, init } = getLastRequest();
+    expect(init.method).toBe('PATCH');
+    expect(url).toBe('https://api.cloud.capawesome.io/v1/apps/app-1/webhooks/webhook-1');
+    expect(JSON.parse(init.body as string)).toEqual({ signingSecret: null });
+  });
+
+  it('enables and disables a webhook with a post request', async () => {
+    const { getLastRequest } = mockFetchJson(null);
+    const client = new CapawesomeCloud({ token: 't' });
+
+    await client.apps.webhooks.enable({ appId: 'app-1', webhookId: 'webhook-1' });
+    expect(getLastRequest().init.method).toBe('POST');
+    expect(getLastRequest().url).toBe(
+      'https://api.cloud.capawesome.io/v1/apps/app-1/webhooks/webhook-1/enable',
+    );
+
+    await client.apps.webhooks.disable({ appId: 'app-1', webhookId: 'webhook-1' });
+    expect(getLastRequest().init.method).toBe('POST');
+    expect(getLastRequest().url).toBe(
+      'https://api.cloud.capawesome.io/v1/apps/app-1/webhooks/webhook-1/disable',
+    );
+  });
+
   it('uploads a certificate as multipart form data', async () => {
     const { getLastRequest } = mockFetchJson({ id: 'cert-1', name: 'My Cert' });
     const client = new CapawesomeCloud({ token: 't' });

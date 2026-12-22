@@ -38,4 +38,5 @@ export * from './resources/team-apps';
 export * from './resources/team-members';
 export * from './resources/teams';
 export * from './resources/users';
+export * from './resources/webhook-deliveries';
 export * from './resources/webhooks';
