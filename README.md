@@ -75,6 +75,24 @@ const team = await client.organizations.teams.create({ organizationId, name: 'Mo
 await client.organizations.teams.apps.create({ organizationId, teamId: team.id, appId });
 ```
 
+#### Audit logs
+
+```ts
+import { Writable } from 'node:stream';
+import { createWriteStream } from 'node:fs';
+
+const auditLogs = await client.organizations.auditLogs.list({
+  organizationId,
+  type: ['app_channel.created', 'app_channel.paused'],
+  createdSince: '2027-01-01',
+  includeUser: true,
+});
+
+// Export every matching audit log as a CSV file
+const stream = await client.organizations.auditLogs.export({ organizationId });
+await stream.pipeTo(Writable.toWeb(createWriteStream('audit-logs.csv')));
+```
+
 ### Apps
 
 ```ts
@@ -247,6 +265,7 @@ Resources mirror the API's path hierarchy. App-scoped resources are nested under
 | `client.organizations.invitations`    | Invite users to an organization.                  |
 | `client.organizations.teams`          | Manage teams and their apps and members.          |
 | `client.organizations.licenseKeys`    | Manage license keys for Premium SDKs.             |
+| `client.organizations.auditLogs`      | List, count and export audit logs.                |
 | `client.organizations.gitConnections` | Manage Git connections and browse repositories.   |
 | `client.jobs`                         | Inspect background jobs and their logs.           |
 | `client.users`                        | Access the authenticated user.                    |

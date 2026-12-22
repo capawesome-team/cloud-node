@@ -1,4 +1,5 @@
 import type { HttpClient } from '../http-client';
+import { AuditLogsResource } from './audit-logs';
 import { BaseResource } from './base';
 import { GitConnectionsResource } from './git-connections';
 import { InvitationsResource } from './invitations';
@@ -53,6 +54,10 @@ export interface UpdateOrganizationOptions {
 
 export class OrganizationsResource extends BaseResource {
   /**
+   * Access audit logs.
+   */
+  public readonly auditLogs: AuditLogsResource;
+  /**
    * Manage Git connections.
    */
   public readonly gitConnections: GitConnectionsResource;
@@ -75,6 +80,7 @@ export class OrganizationsResource extends BaseResource {
 
   constructor(http: HttpClient) {
     super(http);
+    this.auditLogs = new AuditLogsResource(http);
     this.gitConnections = new GitConnectionsResource(http);
     this.invitations = new InvitationsResource(http);
     this.licenseKeys = new LicenseKeysResource(http);
