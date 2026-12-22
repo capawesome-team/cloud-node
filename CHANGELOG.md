@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.3.0](https://github.com/capawesome-team/cloud-node/compare/v0.2.1...v0.3.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **webhooks:** Webhook event names have a new form, such as `job.finished` in place of `job_finished`. `webhooks.update()` returns nothing and no longer takes `enabled` and `format`. `AppWebhook.enabled` is replaced by `AppWebhook.disabledAt`.
+
+### Features
+
+* **audit-logs:** add the audit logs of an organization ([#31](https://github.com/capawesome-team/cloud-node/issues/31)) ([c46ebb3](https://github.com/capawesome-team/cloud-node/commit/c46ebb33ebcf4428471e8497d23d2a9a7291ee2b))
+* **webhooks:** add deliveries and the enable, disable and test methods ([#30](https://github.com/capawesome-team/cloud-node/issues/30)) ([2af380e](https://github.com/capawesome-team/cloud-node/commit/2af380ec6138c502d77e528102433d86b998a627))
+
 ## [0.2.1](https://github.com/capawesome-team/cloud-node/compare/v0.2.0...v0.2.1) (2026-12-15)
 
 
