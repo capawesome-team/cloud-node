@@ -1,14 +1,18 @@
+import type { HttpClient } from '../http-client';
 import type { PaginationOptions } from '../types';
 import { BaseResource } from './base';
+import type { AppWebhookDelivery } from './webhook-deliveries';
+import { WebhookDeliveriesResource } from './webhook-deliveries';
 
 /**
  * An event that can trigger a webhook.
  */
 export type AppWebhookEvent =
-  | 'app_build_created'
-  | 'app_deployment_created'
-  | 'job_created'
-  | 'job_finished';
+  | '*'
+  | 'app_build.created'
+  | 'app_deployment.created'
+  | 'job.created'
+  | 'job.finished';
 
 /**
  * The payload format of a webhook.
@@ -25,7 +29,11 @@ export interface AppWebhook {
   url: string;
   events: AppWebhookEvent[];
   format: AppWebhookFormat;
-  enabled: boolean;
+  /**
+   * The date the webhook was disabled, or `null` if it is enabled.
+   */
+  disabledAt: string | null;
+  consecutiveFailureCount: number;
   createdAt: string;
   updatedAt: string;
 }
@@ -55,9 +63,7 @@ export interface UpdateWebhookOptions {
   name?: string;
   url?: string;
   events?: AppWebhookEvent[];
-  format?: AppWebhookFormat;
-  signingSecret?: string;
-  enabled?: boolean;
+  signingSecret?: string | null;
 }
 
 export interface DeleteWebhookOptions {
@@ -65,7 +71,32 @@ export interface DeleteWebhookOptions {
   webhookId: string;
 }
 
+export interface EnableWebhookOptions {
+  appId: string;
+  webhookId: string;
+}
+
+export interface DisableWebhookOptions {
+  appId: string;
+  webhookId: string;
+}
+
+export interface TestWebhookOptions {
+  appId: string;
+  webhookId: string;
+}
+
 export class WebhooksResource extends BaseResource {
+  /**
+   * Access webhook deliveries.
+   */
+  public readonly deliveries: WebhookDeliveriesResource;
+
+  constructor(http: HttpClient) {
+    super(http);
+    this.deliveries = new WebhookDeliveriesResource(http);
+  }
+
   /**
    * List app webhooks.
    */
@@ -102,9 +133,9 @@ export class WebhooksResource extends BaseResource {
   /**
    * Update an app webhook.
    */
-  public async update(options: UpdateWebhookOptions): Promise<AppWebhook> {
+  public async update(options: UpdateWebhookOptions): Promise<void> {
     const { appId, webhookId, ...body } = options;
-    return this.http.request<AppWebhook>({
+    await this.http.request<void>({
       method: 'PATCH',
       path: `/v1/apps/${appId}/webhooks/${webhookId}`,
       body,
@@ -118,6 +149,36 @@ export class WebhooksResource extends BaseResource {
     await this.http.request<void>({
       method: 'DELETE',
       path: `/v1/apps/${options.appId}/webhooks/${options.webhookId}`,
+    });
+  }
+
+  /**
+   * Enable a disabled app webhook.
+   */
+  public async enable(options: EnableWebhookOptions): Promise<void> {
+    await this.http.request<void>({
+      method: 'POST',
+      path: `/v1/apps/${options.appId}/webhooks/${options.webhookId}/enable`,
+    });
+  }
+
+  /**
+   * Disable an app webhook.
+   */
+  public async disable(options: DisableWebhookOptions): Promise<void> {
+    await this.http.request<void>({
+      method: 'POST',
+      path: `/v1/apps/${options.appId}/webhooks/${options.webhookId}/disable`,
+    });
+  }
+
+  /**
+   * Send a test event to an app webhook.
+   */
+  public async test(options: TestWebhookOptions): Promise<AppWebhookDelivery> {
+    return this.http.request<AppWebhookDelivery>({
+      method: 'POST',
+      path: `/v1/apps/${options.appId}/webhooks/${options.webhookId}/test`,
     });
   }
 }
