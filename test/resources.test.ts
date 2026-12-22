@@ -332,6 +332,21 @@ describe('resources', () => {
     expect(new URL(getLastRequest().url).searchParams.get('relations')).toBe('apps,members');
   });
 
+  it('requests audit log relations only when included', async () => {
+    const { getLastRequest } = mockFetchJson([]);
+    const client = new CapawesomeCloud({ token: 't' });
+
+    await client.organizations.auditLogs.list({ organizationId: 'org-1' });
+    expect(new URL(getLastRequest().url).searchParams.has('relations')).toBe(false);
+
+    await client.organizations.auditLogs.list({
+      organizationId: 'org-1',
+      includeApp: true,
+      includeUser: true,
+    });
+    expect(new URL(getLastRequest().url).searchParams.get('relations')).toBe('app,user');
+  });
+
   it('links a repository with a put request', async () => {
     const { getLastRequest } = mockFetchJson({ id: 'app-1' });
     const client = new CapawesomeCloud({ token: 't' });
@@ -360,6 +375,20 @@ describe('resources', () => {
 
     await client.jobs.list({ organizationId: 'org-1', status: 'failed' });
     expect(new URL(getLastRequest().url).searchParams.get('status')).toBe('failed');
+  });
+
+  it('joins multiple audit log types into a single query parameter', async () => {
+    const { getLastRequest } = mockFetchJson([]);
+    const client = new CapawesomeCloud({ token: 't' });
+
+    await client.organizations.auditLogs.list({
+      organizationId: 'org-1',
+      type: ['app.created', 'app.deleted'],
+    });
+    expect(new URL(getLastRequest().url).searchParams.get('type')).toBe('app.created,app.deleted');
+
+    await client.organizations.auditLogs.list({ organizationId: 'org-1', type: 'app.created' });
+    expect(new URL(getLastRequest().url).searchParams.get('type')).toBe('app.created');
   });
 
   it('deletes a channel by id', async () => {
@@ -474,6 +503,23 @@ describe('resources', () => {
       artifactId: 'artifact-1',
     });
 
+    expect(stream).toBeInstanceOf(ReadableStream);
+  });
+
+  it('exports audit logs as a stream', async () => {
+    const fetchMock = vi.fn(async () => new Response('id,type\n', { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const client = new CapawesomeCloud({ token: 't' });
+
+    const stream = await client.organizations.auditLogs.export({
+      organizationId: 'org-1',
+      type: 'app.created',
+    });
+
+    const [url] = fetchMock.mock.calls.at(-1) as [string, RequestInit];
+    const parsed = new URL(url);
+    expect(parsed.pathname).toBe('/v1/organizations/org-1/audit-logs/export');
+    expect(parsed.searchParams.get('type')).toBe('app.created');
     expect(stream).toBeInstanceOf(ReadableStream);
   });
 });
