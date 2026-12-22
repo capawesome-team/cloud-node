@@ -257,7 +257,8 @@ Resources mirror the API's path hierarchy. App-scoped resources are nested under
 | `client.apps.environments`            | Manage environments, secrets and variables.       |
 | `client.apps.automations`             | Manage build automations.                         |
 | `client.apps.devices`                 | Manage and probe registered devices.              |
-| `client.apps.webhooks`                | Manage app webhooks.                              |
+| `client.apps.webhooks`                | Manage app webhooks (incl. enable/disable/test).  |
+| `client.apps.webhooks.deliveries`     | List and resend webhook deliveries.               |
 | `client.apps.configurations`          | Manage native app configurations.                 |
 | `client.apps.repository`              | Link an app to a Git repository.                  |
 | `client.organizations`                | Create, read and update organizations.            |
