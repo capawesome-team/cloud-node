@@ -17,6 +17,7 @@ export * from './resources/apps';
 export * from './resources/audit-logs';
 export * from './resources/automations';
 export * from './resources/build-artifacts';
+export * from './resources/build-presets';
 export * from './resources/build-sources';
 export * from './resources/builds';
 export * from './resources/certificates';

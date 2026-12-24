@@ -89,20 +89,44 @@ export interface CreateAutomationOptions {
 }
 
 /**
- * Omitted fields stay unchanged. An empty `appChannelIds` or `appChannelNames`
- * array removes all channels.
+ * Omitted fields stay unchanged. `null` clears a field that accepts it. An empty
+ * `appChannelIds` or `appChannelNames` array removes all channels.
  */
-export interface UpdateAutomationOptions extends Omit<
-  Partial<CreateAutomationOptions>,
-  'buildStack'
-> {
+export interface UpdateAutomationOptions {
   appId: string;
   automationId: string;
+  name?: string;
+  enabled?: boolean;
+  triggerType?: AppAutomationTriggerType;
+  /**
+   * `null` triggers on every branch or tag.
+   */
+  triggerPattern?: string | null;
+  commitMessagePattern?: string | null;
+  platform?: Platform;
+  buildType?: AppBuildType | null;
   /**
    * The build stack to use. `null` uses the app's default build stack.
    */
   buildStack?: BuildStack | null;
-  enabled?: boolean;
+  appCertificateId?: string | null;
+  appCertificateName?: string | null;
+  /**
+   *  Use `appChannelIds` instead.
+   */
+  appChannelId?: string;
+  appChannelIds?: string[] | null;
+  /**
+   *  Use `appChannelNames` instead.
+   */
+  appChannelName?: string;
+  appChannelNames?: string[] | null;
+  appConfigurationId?: string | null;
+  appConfigurationName?: string | null;
+  appDestinationId?: string | null;
+  appDestinationName?: string | null;
+  appEnvironmentId?: string | null;
+  appEnvironmentName?: string | null;
 }
 
 export interface DeleteAutomationOptions {

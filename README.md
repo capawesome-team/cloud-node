@@ -252,6 +252,7 @@ Resources mirror the API's path hierarchy. App-scoped resources are nested under
 | `client.apps.builds`                  | Trigger and manage native builds.                 |
 | `client.apps.builds.artifacts`        | List and download build artifacts.                |
 | `client.apps.buildSources`            | Register and download native build sources.       |
+| `client.apps.buildPresets`            | Manage build presets.                             |
 | `client.apps.certificates`            | Manage signing certificates.                      |
 | `client.apps.destinations`            | Manage app store publishing destinations.         |
 | `client.apps.environments`            | Manage environments, secrets and variables.       |

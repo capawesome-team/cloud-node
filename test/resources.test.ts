@@ -142,6 +142,27 @@ describe('resources', () => {
     });
   });
 
+  it('filters build presets and requests their relations only when included', async () => {
+    const { getLastRequest } = mockFetchJson([]);
+    const client = new CapawesomeCloud({ token: 't' });
+
+    await client.apps.buildPresets.list({ appId: 'app-1', name: 'Production', platform: 'ios' });
+    const url = new URL(getLastRequest().url);
+    expect(url.pathname).toBe('/v1/apps/app-1/build-presets');
+    expect(url.searchParams.get('name')).toBe('Production');
+    expect(url.searchParams.get('platform')).toBe('ios');
+    expect(url.searchParams.has('relations')).toBe(false);
+
+    await client.apps.buildPresets.list({
+      appId: 'app-1',
+      includeAppCertificate: true,
+      includeAppEnvironment: true,
+    });
+    expect(new URL(getLastRequest().url).searchParams.get('relations')).toBe(
+      'appCertificate,appEnvironment',
+    );
+  });
+
   it('builds nested environment secret paths', async () => {
     const { getLastRequest } = mockFetchJson({ id: 'secret-1', key: 'API_KEY' });
     const client = new CapawesomeCloud({ token: 't' });
