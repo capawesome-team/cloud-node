@@ -2,6 +2,7 @@ import type { HttpClient } from '../http-client';
 import type { AppType, BuildStack, PaginationOptions } from '../types';
 import { AutomationsResource } from './automations';
 import { BaseResource } from './base';
+import { BuildPresetsResource } from './build-presets';
 import { BuildSourcesResource } from './build-sources';
 import { BuildsResource } from './builds';
 import { CertificatesResource } from './certificates';
@@ -97,6 +98,10 @@ export class AppsResource extends BaseResource {
    */
   public readonly automations: AutomationsResource;
   /**
+   * Manage build presets.
+   */
+  public readonly buildPresets: BuildPresetsResource;
+  /**
    * Manage native builds.
    */
   public readonly builds: BuildsResource;
@@ -144,6 +149,7 @@ export class AppsResource extends BaseResource {
   constructor(http: HttpClient) {
     super(http);
     this.automations = new AutomationsResource(http);
+    this.buildPresets = new BuildPresetsResource(http);
     this.builds = new BuildsResource(http);
     this.buildSources = new BuildSourcesResource(http);
     this.certificates = new CertificatesResource(http);
