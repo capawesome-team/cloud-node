@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.3.1](https://github.com/capawesome-team/cloud-node/compare/v0.3.0...v0.3.1) (2026-12-24)
+
+
+### Features
+
+* **automations:** clear a setting of an automation with null ([98107ad](https://github.com/capawesome-team/cloud-node/commit/98107ad24caac7bcf69bd1251d2e33d96b339de9))
+* **build-presets:** add the build presets of an app ([#33](https://github.com/capawesome-team/cloud-node/issues/33)) ([98107ad](https://github.com/capawesome-team/cloud-node/commit/98107ad24caac7bcf69bd1251d2e33d96b339de9))
+
 ## [0.3.0](https://github.com/capawesome-team/cloud-node/compare/v0.2.1...v0.3.0) (2026-12-22)
 
 
